@@ -1,0 +1,673 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Éclat Intelligence | Beauty Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="scrollProgress" class="scroll-progress"></div>
+  <button id="backToTop" class="back-to-top hidden" aria-label="Back to top">↑</button>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-line">
+        <span class="brand-mark">É</span>
+        <div>
+          <p class="brand-title">Éclat Intelligence</p>
+          <p class="brand-subtitle">Beauty Intelligence Platform</p>
+        </div>
+      </div>
+
+      <nav class="quick-nav" aria-label="Primary navigation">
+        <a href="#analyzer">Analyzer</a>
+        <a href="#products">Products</a>
+        <a href="#compare">Compare</a>
+        <a href="#salon">Salon Intelligence</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#insights">Insights</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="exportReport" class="secondary-btn">Export Report</button>
+      </div>
+    </header>
+
+    <section class="hero-panel section revealed" id="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Beauty Intelligence Platform</span>
+        <h1>Beauty Intelligence Platform</h1>
+        <p>AI-powered analytics for salons, beauty brands and consultants.</p>
+        <div class="hero-actions">
+          <a href="#analyzer" class="primary-btn">Start a Diagnostic</a>
+          <a href="#salon" class="secondary-btn">Salon Intelligence</a>
+        </div>
+      </div>
+      <div class="hero-visual card">
+        <div class="hero-image" aria-hidden>
+          <svg width="100%" height="100%" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid meet" style="display:block">
+            <rect x="22" y="22" width="556" height="296" rx="10" fill="rgba(12,14,18,0.6)" />
+            <rect x="44" y="48" width="220" height="120" rx="6" fill="rgba(196,115,255,0.22)" />
+            <rect x="280" y="48" width="260" height="60" rx="6" fill="rgba(255,108,223,0.12)" />
+            <rect x="280" y="120" width="180" height="120" rx="6" fill="rgba(255,108,223,0.10)" />
+            <rect x="470" y="120" width="70" height="120" rx="6" fill="rgba(196,115,255,0.16)" />
+            <rect x="44" y="188" width="140" height="100" rx="6" fill="rgba(255,108,223,0.08)" />
+            <rect x="200" y="188" width="340" height="100" rx="6" fill="rgba(255,108,223,0.06)" />
+          </svg>
+        </div>
+        <div class="hero-summary">
+          <div class="summary-pill">Executive salon software</div>
+          <div class="summary-grid">
+            <article>
+              <p class="metric-label">Clients tracked</p>
+              <strong>120+</strong>
+            </article>
+            <article>
+              <p class="metric-label">Retention score</p>
+              <strong>92%</strong>
+            </article>
+            <article>
+              <p class="metric-label">Upsell pipeline</p>
+              <strong>37 opportunities</strong>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="content-grid">
+      <section class="section revealed" id="analyzer">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Section 1</p>
+            <h2>AI Beauty Analyzer</h2>
+          </div>
+          <p>Use your profile to generate a professional skin health score and dashboard metrics.</p>
+        </div>
+
+        <div class="grid-two">
+          <article class="card form-card">
+            <div class="form-intro">
+              <p class="section-label">Diagnostics input</p>
+              <h3>Tell us about your skin.</h3>
+            </div>
+            <form id="analyzerForm" class="form-grid">
+              <label>
+                Age
+                <input type="number" id="age" min="15" max="75" value="28" placeholder="Enter age" required />
+              </label>
+              <label>
+                Skin Type
+                <select id="skinType" required>
+                  <option value="">Select type</option>
+                  <option value="dry">Dry</option>
+                  <option value="normal">Normal</option>
+                  <option value="combination">Combination</option>
+                  <option value="oily">Oily</option>
+                  <option value="sensitive">Sensitive</option>
+                </select>
+              </label>
+              <label>
+                Skin Tone
+                <select id="skinTone" required>
+                  <option value="">Select tone</option>
+                  <option value="fair">Fair</option>
+                  <option value="light">Light</option>
+                  <option value="medium">Medium</option>
+                  <option value="tan">Tan</option>
+                  <option value="deep">Deep</option>
+                </select>
+              </label>
+              <label>
+                Skin Concern
+                <select id="skinConcern" required>
+                  <option value="">Choose concern</option>
+                  <option value="acne">Acne</option>
+                  <option value="dryness">Dryness</option>
+                  <option value="pigmentation">Pigmentation</option>
+                  <option value="aging">Aging</option>
+                  <option value="dullness">Dullness</option>
+                </select>
+              </label>
+              <label>
+                Daily Water Intake
+                <input type="number" id="waterIntake" min="0" max="15" value="6" placeholder="Glasses per day" required />
+              </label>
+              <label>
+                Sleep Hours
+                <input type="number" id="sleepHours" min="3" max="12" value="7" placeholder="Hours per night" required />
+              </label>
+              <label>
+                Stress Level
+                <select id="stressLevel" required>
+                  <option value="">Choose level</option>
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+              <label>
+                Budget Preference
+                <select id="budgetLevel" required>
+                  <option value="">Choose budget</option>
+                  <option value="budget">Budget</option>
+                  <option value="midrange">Mid-range</option>
+                  <option value="luxury">Luxury</option>
+                </select>
+              </label>
+              <button type="submit" class="primary-btn">Generate Report</button>
+            </form>
+          </article>
+
+          <article class="card analyzer-panel">
+            <div class="score-card">
+              <div class="score-top">
+                <div>
+                  <p class="metric-label">Skin health score</p>
+                  <h3 id="healthScoreValue">76</h3>
+                </div>
+                <span class="badge success">Premium</span>
+              </div>
+              <div class="circle-wrapper">
+                <svg viewBox="0 0 220 220" class="progress-ring">
+                  <circle class="progress-bg" cx="110" cy="110" r="98" />
+                  <circle class="progress-fg" cx="110" cy="110" r="98" />
+                </svg>
+                <div class="meter-value"><span id="meterPercent">76</span><small>/100</small></div>
+              </div>
+            </div>
+            <div class="metric-grid analyzer-metrics">
+              <article class="metric-card">
+                <p>Hydration</p>
+                <strong id="hydrationScore">76</strong>
+              </article>
+              <article class="metric-card">
+                <p>Acne risk</p>
+                <strong id="acneScore">22</strong>
+              </article>
+              <article class="metric-card">
+                <p>Aging risk</p>
+                <strong id="agingScore">41</strong>
+              </article>
+              <article class="metric-card">
+                <p>Glow potential</p>
+                <strong id="glowScore">84</strong>
+              </article>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section revealed" id="products">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Section 2</p>
+            <h2>Product Recommendation Engine</h2>
+          </div>
+          <p>Search, filter, and sort premium skincare and beauty products with luxury brand polish.</p>
+        </div>
+
+        <div class="product-toolbar card">
+          <div class="toolbar-row">
+            <label>
+              Search
+              <input id="productSearch" type="search" placeholder="Search by name, brand, category" />
+            </label>
+            <label>
+              Brand
+              <select id="filterBrand"><option value="">All brands</option></select>
+            </label>
+            <label>
+              Skin type
+              <select id="filterSkinType"><option value="">All types</option><option value="dry">Dry</option><option value="normal">Normal</option><option value="combination">Combination</option><option value="oily">Oily</option><option value="sensitive">Sensitive</option></select>
+            </label>
+            <label>
+              Concern
+              <select id="filterConcern"><option value="">All concerns</option><option value="acne">Acne</option><option value="dryness">Dryness</option><option value="pigmentation">Pigmentation</option><option value="aging">Aging</option><option value="dullness">Dullness</option></select>
+            </label>
+            <label>
+              Budget
+              <select id="filterBudget"><option value="">All budgets</option><option value="budget">Budget</option><option value="midrange">Mid-range</option><option value="luxury">Luxury</option></select>
+            </label>
+            <label>
+              Sort
+              <select id="sortProducts"><option value="recommended">Recommended</option><option value="priceAsc">Price: Low to High</option><option value="priceDesc">Price: High to Low</option><option value="rating">Rating</option></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="recommendation-strip card">
+          <p class="recommendation-title">Tailored picks for your profile</p>
+          <div id="productRecommendations" class="recommendation-grid"></div>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+
+      <section class="section revealed" id="compare">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">New Feature</p>
+            <h2>Beauty Product Comparison Tool</h2>
+          </div>
+          <p>Compare two skincare products side-by-side by ingredients, price, rating, benefits, and suitability.</p>
+        </div>
+
+        <div class="comparison-card card">
+          <div class="comparison-controls">
+            <label>
+              Product A
+              <select id="compareProductA"></select>
+            </label>
+            <label>
+              Product B
+              <select id="compareProductB"></select>
+            </label>
+            <button id="compareButton" class="primary-btn">Compare</button>
+          </div>
+          <div id="compareResult" class="compare-result"></div>
+        </div>
+      </section>
+
+      <section class="section revealed" id="routines">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Sections 3 & 4</p>
+            <h2>Morning & Night Routine Generator</h2>
+          </div>
+          <p>Generate premium morning and night rituals for more radiant skin.</p>
+        </div>
+
+        <div class="grid-two">
+          <article class="card routine-card">
+            <p class="routine-meta">Morning Routine</p>
+            <ol id="morningRoutine" class="timeline-list"></ol>
+            <button id="downloadMorning" class="secondary-btn">Download Routine</button>
+          </article>
+          <article class="card routine-card">
+            <p class="routine-meta">Night Routine</p>
+            <ol id="nightRoutine" class="timeline-list"></ol>
+            <button id="downloadNight" class="secondary-btn">Download Routine</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section revealed" id="makeup">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Section 5</p>
+            <h2>Makeup Recommendation Engine</h2>
+          </div>
+          <p>Build a polished makeup edit based on tone, skin type, and desired look.</p>
+        </div>
+
+        <div class="makeup-form card form-grid">
+          <label>
+            Skin tone
+            <select id="makeupTone"><option value="">Choose tone</option><option value="fair">Fair</option><option value="light">Light</option><option value="medium">Medium</option><option value="tan">Tan</option><option value="deep">Deep</option></select>
+          </label>
+          <label>
+            Skin type
+            <select id="makeupSkinType"><option value="">Choose type</option><option value="dry">Dry</option><option value="normal">Normal</option><option value="combination">Combination</option><option value="oily">Oily</option></select>
+          </label>
+          <label>
+            Desired look
+            <select id="makeupLook"><option value="">Choose look</option><option value="natural">Natural</option><option value="office">Office</option><option value="party">Party</option><option value="wedding">Wedding</option><option value="minimal">Minimal</option></select>
+          </label>
+          <button id="makeupGenerate" class="primary-btn">Generate Makeup Edit</button>
+        </div>
+
+        <div id="makeupResults" class="makeup-results grid-three"></div>
+      </section>
+
+      <section class="section revealed" id="ingredients">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Section 6</p>
+            <h2>Ingredient Intelligence</h2>
+          </div>
+          <p>Learn how key beauty actives work and which skin types benefit most.</p>
+        </div>
+
+        <div class="ingredient-shell card">
+          <div class="ingredient-chips" id="ingredientChips"></div>
+          <div class="ingredient-detail card" id="ingredientDetail">
+            <h3 id="ingredientName">Niacinamide</h3>
+            <p class="detail-copy" id="ingredientBenefits">Helps balance oil production and reduces redness while supporting skin barrier health.</p>
+            <div class="ingredient-grid">
+              <div>
+                <h4>Best Skin Types</h4>
+                <p id="ingredientTypes"></p>
+              </div>
+              <div>
+                <h4>Warnings</h4>
+                <p id="ingredientWarnings"></p>
+              </div>
+              <div>
+                <h4>How to Use</h4>
+                <p id="ingredientUsage"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section revealed" id="education">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Section 7</p>
+            <h2>Beauty Education Hub</h2>
+          </div>
+          <p>Share authority with premium education cards that explain skincare fundamentals.</p>
+        </div>
+
+        <div id="educationGrid" class="education-grid"></div>
+      </section>
+
+      <section class="section revealed" id="simulator">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Section 8</p>
+            <h2>Before & After Simulator</h2>
+          </div>
+          <p>Visualize improvement across glow, hydration, texture, and acne reduction.</p>
+        </div>
+
+        <div class="simulator-shell card">
+          <div class="simulator-controls">
+            <label>
+              Timeline
+              <select id="simulatorTimeline"><option value="30">30 Days</option><option value="60">60 Days</option><option value="90">90 Days</option></select>
+            </label>
+            <label>
+              Glow
+              <input id="glowSlider" type="range" min="30" max="100" value="65" />
+            </label>
+            <label>
+              Hydration
+              <input id="hydrationSlider" type="range" min="30" max="100" value="72" />
+            </label>
+            <label>
+              Texture
+              <input id="textureSlider" type="range" min="30" max="100" value="58" />
+            </label>
+            <label>
+              Acne Reduction
+              <input id="acneSlider" type="range" min="30" max="100" value="48" />
+            </label>
+          </div>
+          <div class="simulator-preview card">
+            <div class="simulator-status">
+              <span id="simulatorDays">30 Days</span>
+              <p>Projected skin improvement metrics.</p>
+            </div>
+            <div class="progress-grid">
+              <div>
+                <p>Glow</p>
+                <div class="progress-track"><span id="previewGlow"></span></div>
+              </div>
+              <div>
+                <p>Hydration</p>
+                <div class="progress-track"><span id="previewHydration"></span></div>
+              </div>
+              <div>
+                <p>Texture</p>
+                <div class="progress-track"><span id="previewTexture"></span></div>
+              </div>
+              <div>
+                <p>Acne Reduction</p>
+                <div class="progress-track"><span id="previewAcne"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section revealed" id="dashboard">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Section 9</p>
+            <h2>Personal Beauty Dashboard</h2>
+          </div>
+          <p>Store your profile, history, and saved recommendations in the browser.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card profile-card">
+            <h3>Your profile</h3>
+            <div class="profile-detail"><span>Name</span><strong id="profileName">Beauty Enthusiast</strong></div>
+            <div class="profile-detail"><span>Skin Score</span><strong id="profileScore">76</strong></div>
+            <div class="profile-detail"><span>Saved products</span><strong id="savedCount">0</strong></div>
+            <button id="resetProfile" class="secondary-btn">Reset profile</button>
+          </article>
+          <article class="card history-card">
+            <h3>Beauty Score History</h3>
+            <ul id="scoreHistory" class="history-list"></ul>
+          </article>
+          <article class="card history-card">
+            <h3>Past Recommendations</h3>
+            <ul id="recommendationHistory" class="history-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section revealed" id="salon">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Salon Client Intelligence</p>
+            <h2>Salon Business Mode</h2>
+          </div>
+          <p>Designed for premium salons and beauty chains to manage clients, treatment plans and retention.</p>
+        </div>
+        <div class="salon-grid">
+          <article class="card salon-card">
+            <h3>Client profile</h3>
+            <p class="detail-copy">Elite client profile, service history and skin preferences in one executive dashboard.</p>
+            <ul class="salon-list">
+              <li><strong>Client:</strong> Serena M.</li>
+              <li><strong>Skin type:</strong> Normal / Dry</li>
+              <li><strong>Preferred treatment:</strong> Hydrating glow facial</li>
+              <li><strong>Next visit:</strong> 12 Jul 2026</li>
+            </ul>
+          </article>
+          <article class="card salon-card">
+            <h3>Beauty goals</h3>
+            <div class="salon-metrics">
+              <div><strong>Barrier repair</strong><span>80%</span></div>
+              <div><strong>Glow impact</strong><span>93%</span></div>
+              <div><strong>Pigmentation care</strong><span>68%</span></div>
+            </div>
+          </article>
+          <article class="card salon-card">
+            <h3>Recommended treatments</h3>
+            <ul class="salon-list">
+              <li>Signature luxe facial</li>
+              <li>Advanced oxygen therapy</li>
+              <li>Gold-infused scalp treatment</li>
+              <li>Custom serum ritual</li>
+            </ul>
+          </article>
+          <article class="card salon-card">
+            <h3>Business intelligence</h3>
+            <div class="salon-metrics">
+              <div><strong>Retention</strong><span>92%</span></div>
+              <div><strong>Upsell</strong><span>37%</span></div>
+              <div><strong>Client lifetime</strong><span>28 months</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section revealed" id="goals">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Section 10</p>
+            <h2>Beauty Goals Tracker</h2>
+          </div>
+          <p>Track habits, unlock streak badges, and build routine momentum.</p>
+        </div>
+
+        <div class="goals-grid">
+          <article class="card goals-card">
+            <h3>Daily goals</h3>
+            <ul class="goal-list" id="goalList"></ul>
+          </article>
+          <article class="card badge-card">
+            <h3>Achievements</h3>
+            <div class="badge-grid" id="badgeGrid"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section revealed" id="assistant">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Section 11</p>
+            <h2>AI Beauty Assistant</h2>
+          </div>
+          <p>Ask quick beauty questions and get instant simulated guidance.</p>
+        </div>
+
+        <article class="card assistant-shell">
+          <div class="assistant-window" id="assistantWindow"></div>
+          <form id="assistantForm" class="assistant-form">
+            <input id="assistantInput" type="text" placeholder="Ask about acne, sunscreen, dry skin, or makeup..." />
+            <button type="submit" class="primary-btn">Send</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="section revealed" id="analytics">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Section 12</p>
+            <h2>Professional Analytics</h2>
+          </div>
+          <p>Track skin health, concern distribution, and routine completion with attractive charts.</p>
+        </div>
+
+        <div class="analytics-grid">
+          <article class="card chart-card">
+            <h3>Skin Health Breakdown</h3>
+            <canvas id="skinHealthChart" height="220"></canvas>
+          </article>
+          <article class="card chart-card">
+            <h3>Concern Distribution</h3>
+            <canvas id="concernChart" height="220"></canvas>
+          </article>
+          <article class="card chart-card">
+            <h3>Routine Completion</h3>
+            <canvas id="routineChart" height="220"></canvas>
+          </article>
+        </div>
+      </section>
+
+      <section class="section revealed" id="insights">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Business Insights</p>
+            <h2>Brand Beauty Intelligence</h2>
+          </div>
+          <p>Discover most searched concerns, ingredient popularity, and category trends.</p>
+        </div>
+
+        <div class="insights-grid">
+          <article class="card insight-card">
+            <h3>Most searched concerns</h3>
+            <p>Acne, Pigmentation, Aging, Dryness</p>
+          </article>
+          <article class="card insight-card">
+            <h3>Popular ingredients</h3>
+            <p>Niacinamide, Vitamin C, Hyaluronic Acid</p>
+          </article>
+          <article class="card insight-card">
+            <h3>Trending categories</h3>
+            <p>Serums, Moisturizers, Sun care, Makeup</p>
+          </article>
+          <article class="card chart-card">
+            <h3>Ingredient trend</h3>
+            <canvas id="ingredientTrendChart" height="220"></canvas>
+          </article>
+        </div>
+      </section>
+
+      <section class="section revealed" id="consumer">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Consumer Analytics</p>
+            <h2>Beauty Behavior Insights</h2>
+          </div>
+          <p>Understand budget preference, category interest, and concern distribution from consumer data.</p>
+        </div>
+
+        <div class="analytics-grid">
+          <article class="card chart-card">
+            <h3>Budget preference</h3>
+            <canvas id="budgetChart" height="220"></canvas>
+          </article>
+          <article class="card chart-card">
+            <h3>Category interest</h3>
+            <canvas id="categoryChart" height="220"></canvas>
+          </article>
+        </div>
+      </section>
+
+      <section class="section revealed" id="about">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Section 13</p>
+            <h2>About This Project</h2>
+          </div>
+          <p>Designed to showcase a beauty-tech product experience suitable for top recruiters and brands.</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card about-card">
+            <h3>Problem Statement</h3>
+            <p>Beauty teams need an elegant platform that blends diagnostics, recommendations, and analytics in a single engaging experience.</p>
+          </article>
+          <article class="card about-card">
+            <h3>Features</h3>
+            <ul>
+              <li>AI skin analysis</li>
+              <li>Product discovery</li>
+              <li>Routine planning</li>
+              <li>Performance analytics</li>
+            </ul>
+          </article>
+          <article class="card about-card">
+            <h3>Technology Used</h3>
+            <p>HTML, CSS, JavaScript, Chart.js, LocalStorage, and modern responsive UI design.</p>
+          </article>
+          <article class="card about-card">
+            <h3>Business Value</h3>
+            <p>Helps brands increase conversion, retention, and trust by offering a curated, data-driven beauty experience.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <p class="footer-brand">Éclat Intelligence</p>
+        <p>Portfolio-grade beauty intelligence for premium brands.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Home</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#about">About</a>
+      </div>
+      <p class="muted">© 2026 Éclat Intelligence. Front-end demo only.</p>
+    </footer>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

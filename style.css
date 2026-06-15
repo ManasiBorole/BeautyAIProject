@@ -1,0 +1,171 @@
+/* Dark luxury stylesheet — Éclat Intelligence
+   Design tokens and core layout follow the user's design system.
+*/
+:root{
+  --bg: #100621;
+  --surface: #1b0b3b;
+  --card: #23123f;
+  --text: #f8efff;
+  --muted: #c9b8e8;
+  --border: rgba(199,129,255,0.18);
+  --primary: #c473ff;
+  --secondary: #ff6cdf;
+  --highlight: #e29cff;
+  --accent: var(--primary);
+  --success: #7de2ff;
+  --shadow-lg: 0 32px 90px rgba(18,7,45,0.62);
+  --shadow-md: 0 18px 42px rgba(18,7,45,0.46);
+  --radius: 20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg,var(--bg) 0%, #0d0f15 100%);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.page-shell{max-width:1400px;margin:0 auto;padding:2.5rem 2rem 3rem;min-height:100vh}
+
+/* Topbar */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-radius:24px;
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(18px);
+  border:1px solid var(--border);box-shadow:var(--shadow-md);position:sticky;top:1rem;z-index:20
+}
+.brand-line{display:flex;align-items:center;gap:0.9rem}
+.brand-mark{width:3.2rem;height:3.2rem;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg, rgba(196,115,255,0.98), rgba(255,108,223,0.92));color:#fff;font-weight:900;font-size:1.05rem}
+.brand-title{margin:0;font-size:0.95rem;font-weight:700}
+.brand-subtitle{margin:0.1rem 0 0;color:var(--muted);font-size:0.85rem}
+.quick-nav{display:flex;gap:0.6rem;align-items:center}
+.quick-nav a{color:var(--muted);text-decoration:none;padding:0.5rem 0.75rem;border-radius:999px;font-size:0.92rem}
+.quick-nav a:hover{background:rgba(196,115,255,0.16);color:#fff}
+.topbar-actions{display:flex;gap:0.6rem;align-items:center}
+
+/* Buttons */
+button,input,select,textarea{font:inherit}
+.primary-btn{background:linear-gradient(90deg,var(--primary),var(--secondary));color:#fff;padding:0.95rem 1.35rem;border-radius:16px;border:none;box-shadow:0 18px 32px rgba(168,81,255,0.24);cursor:pointer}
+.secondary-btn{background:rgba(255,255,255,0.05);color:#f2e8ff;padding:0.85rem 1.1rem;border-radius:16px;border:1px solid rgba(199,129,255,0.16);cursor:pointer}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-1px)}
+.secondary-btn:hover{background:rgba(196,115,255,0.12)}
+
+/* Hero */
+.hero-panel{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;padding:32px;border-radius:30px;background:linear-gradient(180deg, rgba(16,6,50,0.96), rgba(12,4,35,0.98));border:1px solid rgba(199,129,255,0.16);box-shadow:var(--shadow-lg);margin-bottom:48px;align-items:center}
+.hero-copy{display:grid;gap:1.25rem}
+.eyebrow{font-size:0.78rem;letter-spacing:0.22em;color:var(--highlight);text-transform:uppercase}
+.hero-copy h1{font-size:clamp(2.8rem,4vw,4.3rem);margin:0;line-height:1.02;font-weight:800;color:#fff}
+.hero-copy p{color:var(--muted);max-width:42rem;margin:0;font-size:1rem;line-height:1.75}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem}
+.hero-visual{padding:28px;border-radius:28px;background:linear-gradient(180deg, rgba(32,10,72,0.95), rgba(18,5,44,0.99));border:1px solid rgba(199,129,255,0.14);box-shadow:var(--shadow-md)}
+.hero-image{min-height:340px;border-radius:24px;background:linear-gradient(180deg, #19083b, #120329);border:1px solid rgba(255,255,255,0.06);position:relative;overflow:hidden}
+.hero-image::after{content:'';position:absolute;inset:0;border-radius:24px;background:radial-gradient(circle at top left, rgba(255,108,223,0.22), transparent 24%), radial-gradient(circle at bottom right, rgba(196,115,255,0.18), transparent 32%);pointer-events:none}
+.hero-summary{display:grid;gap:18px}
+.summary-pill{display:inline-flex;align-items:center;justify-content:center;padding:0.65rem 1rem;border-radius:999px;background:rgba(255,108,223,0.12);color:#fff;font-weight:700;letter-spacing:0.02em}
+
+/* Cards and surfaces */
+.card, .form-card, .product-toolbar, .recommendation-strip, .comparison-card, .routine-card, .ingredient-detail, .assistant-shell, .chart-card, .profile-card, .history-card, .goals-card, .badge-card, .insight-card, .education-card, .simulator-shell, .simulator-preview, .ingredient-shell{background:linear-gradient(180deg, rgba(21,9,55,0.92), rgba(16,5,40,0.99));border-radius:24px;border:1px solid rgba(199,129,255,0.16);box-shadow:var(--shadow-md);color:var(--text);padding:24px}
+
+.content-grid{display:grid;gap:42px}
+.section{padding:0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+.section-head h2{font-family:'Playfair Display', serif;font-size:clamp(1.9rem,2.3vw,2.7rem);margin:0;font-weight:700;color:#fff}
+.section p{color:var(--muted);margin:0;max-width:720px;line-height:1.75}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
+.analytics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.salon-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.insights-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.about-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.makeup-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.grid-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.education-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+
+/* Forms and inputs */
+label{display:flex;flex-direction:column;gap:0.5rem;font-size:0.95rem;color:var(--muted)}
+input,select,textarea{width:100%;border-radius:16px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);color:var(--text);padding:0.95rem 1rem;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,0.05)}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.45)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(196,115,255,0.18);border-color:rgba(196,115,255,0.45)}
+
+/* Product grid */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.product-card{display:grid;border-radius:24px;overflow:hidden;background:linear-gradient(180deg, rgba(24,9,50,0.97), rgba(18,7,43,0.98));border:1px solid rgba(255,255,255,0.08);transition:transform .24s ease, box-shadow .24s ease;min-height:340px}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 28px 64px rgba(118,34,211,0.24)}
+.product-image{min-height:190px;background:linear-gradient(180deg, rgba(32,11,73,0.95), rgba(21,7,50,0.98));display:block}
+.product-body{padding:24px;display:grid;gap:16px}
+.product-card h3{margin:0;font-size:1.08rem;color:#fff}
+.product-meta{color:var(--muted);font-size:0.92rem}
+.product-actions{display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap}
+.product-price{font-weight:700;color:#f6edff}
+.product-badge{background:rgba(196,115,255,0.14);padding:0.35rem 0.75rem;border-radius:999px;color:#f3e6ff;font-weight:700}
+
+.toolbar-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;align-items:end}
+.grid-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;align-items:end}
+.recommendation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:16px}
+.profile-detail{display:flex;justify-content:space-between;gap:1rem;padding:0.85rem 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.salon-list{list-style:none;padding:0;margin:0;display:grid;gap:0.75rem}
+.salon-list li{display:flex;justify-content:space-between;gap:1rem;color:var(--muted)}
+.salon-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px}
+.salon-metrics div{background:rgba(196,115,255,0.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:0.35rem}
+.history-list,.goal-list{list-style:none;padding:0;margin:0;display:grid;gap:0.75rem}
+.history-list li,.goal-list li{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--muted)}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.insight-card{min-height:180px}
+
+/* Star rating visuals */
+.stars{position:relative;display:inline-block;font-size:0.95rem;line-height:1;color:rgba(199,203,212,0.18)}
+.stars::before{content:'★★★★★';letter-spacing:3px}
+.stars .filled{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--secondary)}
+.stars .filled::before{content:'★★★★★';letter-spacing:3px}
+
+/* Thumbnail and image handling */
+.product-thumb{width:100%;height:160px;object-fit:cover;display:block;background:linear-gradient(135deg, rgba(196,115,255,0.1), rgba(255,108,223,0.05));}
+
+/* Card entrance animation */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.product-card{animation:fadeUp .42s cubic-bezier(.2,.9,.3,1) both}
+
+/* Slight stagger when multiple cards load */
+.product-grid .product-card:nth-child(6n+1){animation-delay:0s}
+.product-grid .product-card:nth-child(6n+2){animation-delay:0.04s}
+.product-grid .product-card:nth-child(6n+3){animation-delay:0.08s}
+.product-grid .product-card:nth-child(6n+4){animation-delay:0.12s}
+.product-grid .product-card:nth-child(6n+5){animation-delay:0.16s}
+.product-grid .product-card:nth-child(6n+6){animation-delay:0.20s}
+
+/* Recommendation strip */
+.recommendation-strip{display:block;background:rgba(196,115,255,0.08);border:1px solid rgba(199,129,255,0.14);padding:24px}
+.recommendation-title{margin:0;color:#f8efff;font-weight:700;letter-spacing:0.02em}
+
+/* Charts */
+.chart-card{padding:24px;display:flex;flex-direction:column;gap:16px;width:100%;min-height:340px}
+.chart-card h3{margin:0 0 0.75rem 0;font-size:1.05rem;color:#fff}
+canvas{display:block;width:100% !important;height:250px !important;max-width:100%;}
+
+/* Progress track */
+.progress-track{width:100%;height:0.85rem;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden}
+.progress-track span{display:block;height:100%;border-radius:999px;background:linear-gradient(135deg,var(--primary),var(--secondary))}
+
+/* Misc */
+.skeleton-card{padding:1rem;background:linear-gradient(180deg, rgba(18,10,36,0.9), rgba(22,13,55,0.95));position:relative;overflow:hidden}
+.timeline-list li, .history-list li, .goal-list li, .badge-item{background:linear-gradient(180deg, rgba(27,13,58,0.9), rgba(22,10,44,0.95));border-radius:14px;padding:0.85rem;border:1px solid rgba(255,255,255,0.06)}
+
+/* Assistant */
+.assistant-window{min-height:220px;padding:1rem;border-radius:18px;background:rgba(255,255,255,0.04);overflow:auto}
+.assistant-form{display:grid;grid-template-columns:1fr auto;gap:16px}
+.assistant-form input{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.08)}
+
+/* Footer */
+.footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1.5rem;border-radius:24px;background:linear-gradient(180deg, rgba(16,6,48,0.96), rgba(12,4,31,0.98));border:1px solid rgba(199,129,255,0.14);box-shadow:var(--shadow-md);margin-top:2.5rem}
+.footer-brand{font-weight:700;color:#fff}
+.footer-links a{color:var(--muted);text-decoration:none}
+.footer-links a:hover{color:#fff}
+.muted{color:var(--muted)}
+
+/* Responsive */
+@media(max-width:1100px){.hero-panel{grid-template-columns:1fr}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-grid,.insights-grid,.dashboard-grid,.salon-grid,.about-grid,.makeup-results,.grid-three,.goals-grid{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.page-shell{padding:1rem}.hero-copy h1{font-size:2.4rem}.topbar{flex-direction:column;align-items:flex-start;padding:1rem;gap:1rem}.quick-nav{flex-wrap:wrap}.toolbar-row,.form-grid,.comparison-card .comparison-controls,.simulator-controls,.assistant-form{grid-template-columns:1fr}.section-head{gap:16px}.simulator-shell{grid-template-columns:1fr}.ingredient-shell{grid-template-columns:1fr}.summary-grid{grid-template-columns:1fr}.product-grid{grid-template-columns:1fr}.makeup-results{grid-template-columns:1fr}.dashboard-grid,.salon-grid,.insights-grid,.about-grid,.grid-three{grid-template-columns:1fr}}
